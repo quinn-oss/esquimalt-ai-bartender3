@@ -1,0 +1,138 @@
+[
+  {
+    "id": "silvi-rosso-spritz",
+    "name": "Silvi Rosso Spritz",
+    "url": "https://esquimaltvermouth.ca/blogs/recipes/americano-cocktail-recipe",
+    "products": [
+      "Rosso Vermouth",
+      "Bitter Red"
+    ],
+    "ingredients": [
+      {
+        "item": "Rosso Vermouth (Esquimalt)",
+        "amount": "30 mL"
+      },
+      {
+        "item": "Bitter Red (Esquimalt)",
+        "amount": "30 mL"
+      },
+      {
+        "item": "Soda water",
+        "amount": "90\u2013120 mL"
+      },
+      {
+        "item": "Orange slice",
+        "amount": "1"
+      }
+    ],
+    "methods": [
+      "Build over ice in a wine glass.",
+      "Top with soda.",
+      "Gently stir."
+    ],
+    "glassware": "Wine glass",
+    "garnish": "Orange slice",
+    "tags": [
+      "spritz",
+      "low-abv",
+      "bubbly",
+      "patio"
+    ],
+    "difficulty": "easy",
+    "strength": "low",
+    "flavor_profile": [
+      "bitter",
+      "citrus",
+      "herbal"
+    ],
+    "notes": "Pitcher-friendly; adjust soda for strength."
+  },
+  {
+    "id": "worlds-best-martini",
+    "name": "The World's Best Martini",
+    "url": "https://esquimaltvermouth.ca/blogs/recipes/the-worlds-best-martini",
+    "products": [
+      "Dry Vermouth"
+    ],
+    "ingredients": [
+      {
+        "item": "Dry Gin",
+        "amount": "45 mL"
+      },
+      {
+        "item": "Dry Vermouth (Esquimalt)",
+        "amount": "25 mL"
+      },
+      {
+        "item": "Orange Bitters (Rootside)",
+        "amount": "2 dashes"
+      }
+    ],
+    "methods": [
+      "Stir with ice until well chilled.",
+      "Strain into a chilled coupe."
+    ],
+    "glassware": "Coupe",
+    "garnish": "Lemon twist or olive",
+    "tags": [
+      "martini",
+      "stirred",
+      "classic"
+    ],
+    "difficulty": "easy",
+    "strength": "high",
+    "flavor_profile": [
+      "botanical",
+      "citrus",
+      "dry"
+    ],
+    "notes": "2:1 spirit:vermouth baseline."
+  },
+  {
+    "id": "old-pal",
+    "name": "Old Pal",
+    "url": "https://esquimaltvermouth.ca/blogs/recipes/old-pal-cocktail-recipe",
+    "products": [
+      "Bitter Red",
+      "Dry Vermouth",
+      "Bianco Vermouth"
+    ],
+    "ingredients": [
+      {
+        "item": "Rye Whisky",
+        "amount": "30 mL"
+      },
+      {
+        "item": "Bitter Red (Esquimalt)",
+        "amount": "30 mL"
+      },
+      {
+        "item": "Dry Vermouth (Esquimalt)",
+        "amount": "15 mL"
+      },
+      {
+        "item": "Bianco Vermouth (Esquimalt)",
+        "amount": "15 mL"
+      }
+    ],
+    "methods": [
+      "Stir with ice until cold.",
+      "Strain into a coupe."
+    ],
+    "glassware": "Coupe",
+    "garnish": "Lemon twist",
+    "tags": [
+      "negroni-family",
+      "stirred",
+      "classic"
+    ],
+    "difficulty": "easy",
+    "strength": "high",
+    "flavor_profile": [
+      "bitter",
+      "herbal",
+      "citrus"
+    ],
+    "notes": "Negroni cousin; split vermouths."
+  }
+]
