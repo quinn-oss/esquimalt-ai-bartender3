@@ -1,3 +1,8 @@
+headers: {
+  'Authorization': `Bearer ${OPENAI_API_KEY}`,
+  'Content-Type': 'application/json',
+  ...(process.env.OPENAI_PROJECT ? { 'OpenAI-Project': process.env.OPENAI_PROJECT } : {})
+},
 // api/chat.js — Vercel serverless (root /api), ESM, Node 18+
 // Explicit JSON-body parsing + CORS + Difford's Guide links
 
