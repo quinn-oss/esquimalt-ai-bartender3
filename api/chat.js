@@ -1,14 +1,13 @@
 // api/chat.js — Vercel serverless (root /api), ESM, Node 18+
-// CORS pre-applied + Difford's Guide outbound links
+// Explicit JSON-body parsing + CORS + Difford's Guide links
 
 import fs from 'fs';
 import path from 'path';
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
-// Resolve data files relative to project root (Vercel workdir)
 const recipesPath = path.join(process.cwd(), 'backend', 'recipes.json');
-const promptPath = path.join(process.cwd(), 'backend', 'prompt.md');
+const promptPath  = path.join(process.cwd(), 'backend', 'prompt.md');
 
 const recipes = JSON.parse(fs.readFileSync(recipesPath, 'utf8'));
 const systemPrompt = fs.readFileSync(promptPath, 'utf8');
@@ -75,6 +74,18 @@ function formatSnippets(topK) {
   }));
 }
 
+// Helper: read JSON body
+async function readJsonBody(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const raw = Buffer.concat(chunks).toString('utf8') || '{}';
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    throw new Error(`Invalid JSON body: ${raw.slice(0,120)}...`);
+  }
+}
+
 export default async function handler(req, res) {
   // CORS
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -86,8 +97,11 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
     if (!OPENAI_API_KEY) return res.status(500).json({ error: 'Missing OPENAI_API_KEY on server' });
 
-    const { message, page_context, include_products, links, include_external } = req.body || {};
-    if (!message || typeof message !== 'string') return res.status(400).json({ error: 'Missing \"message\" string' });
+    const body = await readJsonBody(req);
+    const { message, page_context, include_products, links, include_external } = body || {};
+    if (!message || typeof message !== 'string') {
+      return res.status(400).json({ error: 'Missing "message" string', detail: body });
+    }
 
     const ranked = scoreRecipes(message, { page_context, include_products });
     const top = ranked.slice(0, 5);
